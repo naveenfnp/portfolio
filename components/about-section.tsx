@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { SectionWrapper, SectionTitle, SectionDescription } from "./section-wrapper";
 import { technicalSkills, education, siteConfig } from "@/lib/data";
@@ -57,6 +58,29 @@ export function AboutSection() {
 
         {/* Sidebar */}
         <div className="space-y-6 lg:col-span-2">
+          {/* Profile photo */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="glass-card overflow-hidden rounded-2xl"
+          >
+            <div className="relative aspect-[4/3] w-full">
+              <Image
+                src="/sandeep.jpeg"
+                alt="Sandeep Kumar"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4">
+                <div className="text-sm font-semibold text-white">Sandeep Kumar</div>
+                <div className="text-xs text-white/70">AI-Native HR Tech Architect</div>
+              </div>
+            </div>
+          </motion.div>
+
           {/* Education */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}

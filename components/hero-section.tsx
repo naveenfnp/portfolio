@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowDown, Sparkles, Layers, TrendingUp, Brain } from "lucide-react";
 import { siteConfig, positioningStatement, brandPillars } from "@/lib/data";
@@ -24,13 +25,34 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto max-w-6xl px-6 py-32 md:px-8 md:py-40">
         <div className="flex flex-col items-center text-center">
+          {/* Profile image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="relative"
+          >
+            <div className="relative h-28 w-28 md:h-32 md:w-32">
+              <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-accent via-accent-secondary to-gradient-end opacity-60 blur-sm" />
+              <div className="relative h-full w-full overflow-hidden rounded-full border-2 border-border">
+                <Image
+                  src="/sandeep.jpeg"
+                  alt="Sandeep Kumar"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
+            </div>
+          </motion.div>
+
           {/* Status badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-glass px-4 py-1.5 backdrop-blur-sm">
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface-glass px-4 py-1.5 backdrop-blur-sm">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -45,8 +67,8 @@ export function HeroSection() {
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="mt-8 text-4xl font-bold tracking-tight text-text-primary sm:text-5xl md:text-6xl lg:text-7xl"
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="mt-6 text-4xl font-bold tracking-tight text-text-primary sm:text-5xl md:text-6xl lg:text-7xl"
           >
             <span className="block">{siteConfig.name}</span>
             <span className="mt-2 block gradient-text">{siteConfig.title}</span>
@@ -56,7 +78,7 @@ export function HeroSection() {
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
             className="mt-6 flex items-center gap-2 text-lg font-medium text-text-secondary md:text-xl"
           >
             <Sparkles className="h-5 w-5 text-accent" />
@@ -67,7 +89,7 @@ export function HeroSection() {
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
+            transition={{ duration: 0.6, delay: 0.55 }}
             className="mt-6 max-w-2xl text-base leading-relaxed text-text-muted"
           >
             {positioningStatement}
@@ -77,7 +99,7 @@ export function HeroSection() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
+            transition={{ duration: 0.6, delay: 0.7 }}
             className="mt-10 flex flex-col gap-4 sm:flex-row"
           >
             <a
@@ -99,7 +121,7 @@ export function HeroSection() {
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.8 }}
+            transition={{ duration: 0.7, delay: 0.9 }}
             className="mt-20 grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3"
           >
             {brandPillars.map((pillar, i) => {
