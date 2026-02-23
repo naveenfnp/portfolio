@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sandeepkumar.tech"),
   title: "Sandeep Kumar | AI-Native HR Tech Architect",
   description:
     "HR Tech Product Leader with 16+ years architecting multi-platform HRMS ecosystems, deploying AI agents, and driving enterprise transformation at scale across global organizations.",
